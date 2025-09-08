@@ -1,0 +1,52 @@
+#include<iostream>
+using namespace std;
+
+class node{
+  public:
+    int data;
+    node* prev;
+    node* next;
+    node(int d): data(d), prev(NULL), next(NULL){} //Initializer List
+};
+
+void print(node* head)
+{
+  node* temp = head;
+  do
+  {
+    cout<<temp->data<<" ";
+    temp = temp->next;
+  }
+  while(temp != head);
+  cout<<endl;
+}
+
+int main()
+{
+  node* head = new node(10);
+  head->prev = head;
+  head->next = head;
+
+  node* n2 = new node(20);
+  n2->next = head;
+  n2->prev = head;
+  head->next = n2;
+  head->prev = n2;
+
+  node* n3 = new node(30);
+  n3->next = head;
+  n3->prev = n2;
+  n2->next = n3;
+  n2->prev = head;
+
+  node* n4 = new node(40);
+  n4->next = head;
+  n4->prev = n3;
+  n3->next = n4;
+  n3->prev = n2;
+  head->prev = n4;
+  
+  print(head);
+  return 0;
+
+}
